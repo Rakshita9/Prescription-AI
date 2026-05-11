@@ -1,0 +1,380 @@
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  background: linear-gradient(180deg, #f4f7fb 0%, #ffffff 100%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url('/hero-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.55);
+  z-index: -1;
+}
+
+.hero-panel,
+.results-panel,
+.notes-panel {
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(20, 30, 60, 0.06);
+}
+
+.hero-panel {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 20px;
+  align-items: start;
+}
+
+.hero-copy h1 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.eyebrow,
+.section-label {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  color: #2c6b9a;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.lede {
+  margin-top: 10px;
+  max-width: 60ch;
+  font-size: 0.98rem;
+  color: #334155;
+}
+
+.metric-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.metric-row div,
+.confidence-card,
+.warning-card,
+.empty-state,
+.warning-list,
+.upload-box,
+.medicine-card,
+.notes-panel > div {
+  border-radius: 12px;
+}
+
+.metric-row div {
+  padding: 14px;
+}
+
+.metric-row span,
+.confidence-card span,
+.warning-card span {
+  display: block;
+  color: #7a7268;
+  font-size: 0.82rem;
+}
+
+.metric-row strong,
+.confidence-card strong,
+.warning-card strong {
+  display: block;
+  margin-top: 6px;
+  color: #1f1b16;
+}
+
+.control-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.upload-box {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.file-dropzone {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+  border: 1px dashed rgba(100, 116, 139, 0.12);
+  border-radius: 12px;
+  background: #fbfdff;
+  cursor: pointer;
+}
+
+.file-dropzone input {
+  display: none;
+}
+
+.dropzone-title {
+  font-weight: 700;
+  color: #231f1b;
+}
+
+.dropzone-subtitle,
+.selected-file,
+.medicine-note,
+.card-footnote,
+.empty-state p,
+.warning-list p,
+.notes-panel p {
+  color: #5f5850;
+}
+
+.selected-file {
+  font-size: 0.92rem;
+}
+
+.field-row {
+  display: grid;
+  gap: 10px;
+}
+
+.field-row label {
+  display: grid;
+  gap: 8px;
+  color: #2a241f;
+  font-size: 0.92rem;
+}
+
+.field-row select,
+.primary-button,
+.secondary-button {
+  border-radius: 14px;
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  font: inherit;
+  padding: 12px 14px;
+}
+
+.field-row select {
+  background: white;
+}
+
+.primary-button,
+.secondary-button {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-button {
+  color: white;
+  background: linear-gradient(90deg, #0f766e, #059669);
+}
+
+.secondary-button {
+  color: #0f172a;
+  background: #eef2ff;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.error-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(179, 38, 30, 0.1);
+  color: #8b1a12;
+  border: 1px solid rgba(179, 38, 30, 0.18);
+}
+
+.results-panel {
+  padding: 24px;
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.results-header h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+
+.confidence-strip,
+.medicine-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.confidence-strip {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+.confidence-card,
+.warning-card {
+  padding: 16px;
+}
+
+.warning-card {
+  border-color: rgba(195, 57, 22, 0.22);
+  background: rgba(255, 236, 232, 0.95);
+}
+
+.warning-list {
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: rgba(255, 240, 220, 0.7);
+}
+
+.raw-ocr {
+  margin-top: 12px;
+  padding: 12px;
+  background: #fbfbff;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+}
+
+.raw-ocr pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.warning-list p {
+  margin: 0;
+}
+
+.medicine-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.medicine-card {
+  padding: 14px;
+}
+
+.medicine-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.card-index,
+.confidence-pill {
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.card-index {
+  background: rgba(19, 19, 19, 0.06);
+}
+
+.confidence-pill {
+  background: rgba(22, 104, 196, 0.12);
+  color: #114782;
+}
+
+.medicine-card h3 {
+  margin: 16px 0 8px;
+  font-size: 1.2rem;
+}
+
+.medicine-card dl {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+.medicine-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.medicine-card dt,
+.medicine-card dd {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+.medicine-card dt {
+  color: #7a7268;
+}
+
+.medicine-card dd {
+  color: #201a14;
+  text-align: right;
+}
+
+.card-bad {
+  box-shadow: inset 0 0 0 1px rgba(180, 45, 34, 0.16);
+}
+
+.card-warn {
+  box-shadow: inset 0 0 0 1px rgba(200, 126, 20, 0.16);
+}
+
+.card-good {
+  box-shadow: inset 0 0 0 1px rgba(24, 120, 72, 0.14);
+}
+
+.medicine-note,
+.card-footnote {
+  margin: 10px 0 0;
+}
+
+.empty-state {
+  padding: 24px;
+}
+
+.notes-panel {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.notes-panel > div {
+  padding: 16px;
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 16px;
+  }
+
+  .hero-panel,
+  .notes-panel,
+  .confidence-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .results-header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .metric-row {
+    grid-template-columns: 1fr;
+  }
+}
